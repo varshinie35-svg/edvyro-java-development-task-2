@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Library Manager with File Storage - EdVyro project pack</title>
+<style>
+:root{--ink:#20152b;--copy:#4f5869;--accent:#6d28d9;--soft:#f4effc;--line:#e4dcef}
+*{box-sizing:border-box}
+body{margin:0;background:#faf8fd;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{width:min(860px,calc(100% - 28px));margin:28px auto 56px}
+header{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+header svg{width:46px;height:46px;flex:none}
+header span{font-weight:800;color:#4c1d95;letter-spacing:.01em}
+article{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,42px)}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(1.9rem,5.5vw,2.8rem);line-height:1.08;margin:8px 0 12px;text-wrap:balance}
+h2{font-size:1.2rem;margin:34px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+p,li,td{color:var(--copy)}
+strong{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chips span{padding:6px 11px;border-radius:999px;background:var(--soft);color:#4c1d95;font-weight:700;font-size:.85rem}
+.brief{background:var(--soft);border-radius:16px;padding:4px 20px;border-left:4px solid var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{width:38%;word-break:break-word}
+code{font:600 .86rem ui-monospace,Consolas,monospace;color:#3b0764}
+ol,ul{padding-left:22px} li{margin:6px 0}
+.checklist li::marker{content:"\2610  ";color:var(--accent)}
+.submit{border:2px solid var(--accent);border-radius:16px;padding:6px 20px}
+footer{margin-top:22px;font-size:.85rem;color:#6b7280}
+footer a,article a{color:var(--accent)}
+@media print{body{background:#fff}main{width:100%;margin:0}article{border:0;padding:0}h2{break-after:avoid}}
+</style></head>
+<body><main>
+<header><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="#1364d8"><path fill-rule="evenodd" d="M6.977 1.327a.75.75 0 0 1 .175 1.046l-.386.541c.626.474.765 1.364.306 2.007l-.41.576a.75.75 0 0 1-1.222-.871l.386-.542a1.457 1.457 0 0 1-.306-2.007l.411-.575a.75.75 0 0 1 1.046-.175m4 0a.75.75 0 0 1 .175 1.046l-.386.541c.626.474.765 1.364.306 2.007l-.41.576a.75.75 0 1 1-1.222-.871l.386-.542a1.457 1.457 0 0 1-.306-2.007l.411-.575a.75.75 0 0 1 1.046-.175m4 0a.75.75 0 0 1 .175 1.046l-.386.541c.626.474.765 1.364.306 2.007l-.41.576a.75.75 0 1 1-1.222-.871l.386-.542a1.457 1.457 0 0 1-.306-2.007l.411-.575a.75.75 0 0 1 1.046-.175" clip-rule="evenodd" opacity=".5"/><path d="M9.613 22h.774c2.66 0 3.991 0 4.856-.81c.67-.626.874-1.564 1.015-3.19H3.742c.14 1.626.344 2.564 1.014 3.19c.865.81 2.196.81 4.856.81" opacity=".5"/><path fill-rule="evenodd" d="M3.284 11.266c-.133-2-.2-2.999.393-3.632C4.27 7 5.272 7 7.276 7h5.449c2.003 0 3.005 0 3.598.634c.162.173.275.374.35.616H17a4.75 4.75 0 1 1 0 9.5h-.722l-.02.25H3.742a86 86 0 0 1-.116-1.6zm13.1 4.984H17a3.25 3.25 0 0 0 0-6.5h-.2c-.012.43-.045.93-.084 1.516z" clip-rule="evenodd"/></g></svg>
+<span>EdVyro project pack</span></header>
+<article>
+<div class="eyebrow">Java Development &middot; Task 2</div>
+<h1>Library Manager with File Storage</h1>
+<p>Build a library manager that loads the supplied library records file, lets users borrow and return books and saves the changes.</p>
+<div class="chips"><span>Beginner-friendly</span><span>3–4 hours</span><span>14 files</span><span>Pack 2026.12</span></div>
+<h2>The brief</h2>
+<div class="brief"><p>The college library (fictional) tracks loans in a spreadsheet that keeps getting broken: duplicate IDs, impossible dates, books lent twice.</p><p>Build a library manager that reads the CSV into Book objects, survives a missing file and bad rows, lends and returns books with 14-day due dates, and saves the changes so they are there on the next run.</p></div>
+<h2>What is in this pack</h2>
+<table><tr><td><code>src/edvyro/library/Book.java</code></td><td>Book model (done): fields, isAvailable, equals, and package-private borrow/return markers.</td></tr><tr><td><code>src/edvyro/library/Status.java</code></td><td>available / borrowed, with conversion to and from the file text.</td></tr><tr><td><code>src/edvyro/library/LoadResult.java</code></td><td>A record: the books loaded plus the warnings.</td></tr><tr><td><code>src/edvyro/library/LibraryException.java</code></td><td>Thrown when a library rule is broken.</td></tr><tr><td><code>src/edvyro/library/Library.java</code></td><td>Rules to write: borrow (14-day loan), return, search, overdue.</td></tr><tr><td><code>src/edvyro/library/CsvStore.java</code></td><td>CSV load and save to write: never crash on bad data; safe save through a temporary file.</td></tr><tr><td><code>src/edvyro/library/LibraryApp.java</code></td><td>Console menu (done) that uses Library and CsvStore.</td></tr><tr><td><code>src/edvyro/library/Main.java</code></td><td>Starts the app with a file path (default: the sample file).</td></tr><tr><td><code>src/edvyro/library/SelfCheck.java</code></td><td>14 quick checks: loading, bad rows, borrow and return rules, search, overdue, save and load.</td></tr><tr><td><code>data/library-records-sample.csv</code></td><td>The EdVyro sample file (6 books).</td></tr><tr><td><code>data/library-records-test.csv</code></td><td>Test file: 19 good rows plus 6 bad rows and a blank line (fictional extra titles).</td></tr><tr><td><code>data/README.md</code></td><td>What is broken in the test file, and why.</td></tr><tr><td><code>README_template.md</code></td><td>README with run commands and sample output.</td></tr><tr><td><code>rules.md</code></td><td>The rules the self-check tests, as a checklist.</td></tr></table>
+<h2>Start here: your first hour</h2>
+<ol><li>Compile and run <code>SelfCheck</code> (see the README commands).</li><li>Write <code>CsvStore.parseRow</code> and <code>load</code>, then try the test file.</li><li>Write the four <code>Library</code> methods.</li><li>Write <code>save</code>; check that a saved file loads back the same.</li><li>Run the app, lend and return a book, restart, and check it remembered.</li></ol>
+<h2>Passing checklist</h2>
+<p>The reviewer checks each of these. Tick them off before you submit.</p>
+<ul class="checklist"><li>Read library-records-sample.csv into Book objects and handle a missing file or a bad row without crashing.</li><li>Add borrow and return actions with rules: a borrowed book cannot be borrowed again and every loan gets a due date.</li><li>Save the updated records to a file and load them again on the next run.</li><li>Put your work and a short explanation in one public or view-only link.</li></ul>
+<h2>What strong work looks like</h2>
+<ul><li>All 14 checks pass.</li><li>Every bad row is reported with its line number.</li><li>No stack traces for user mistakes.</li><li>Safe save (temp file, then move).</li><li>Clear class responsibilities.</li></ul>
+<h2>Common mistakes</h2>
+<ul><li>split(",") without -1 (drops empty trailing columns).</li><li>Catching Exception around the whole load (one bad row loses everything).</li><li>Comparing strings with ==.</li><li>Using LocalDate.now() inside the rules (hard to test; pass today in).</li><li>Writing directly over the file.</li></ul>
+<h2>Free tools that work for this task</h2><p>JDK 17+, IntelliJ IDEA Community or VS Code, A spreadsheet to look at the CSV.</p>
+<h2>What to submit</h2>
+<div class="submit"><p><strong>Deliverable:</strong> GitHub repository with the code, the data file and a README.</p><p>Submit one public or view-only link. Put supporting files in the same repository, folder, or project page so one link is enough.</p>
+<p>Videos go on Google Drive shared as &ldquo;Anyone with the link&rdquo;. YouTube links are not accepted.</p></div>
+<footer><p>Every person, company, product and number in this pack is fictional and made by EdVyro for practice.
+You may use these files in your submission and your portfolio. Online guide for this task:
+<a href="https://edvyro.in/datasets/task-kits/java-development-task-2.html">https://edvyro.in/datasets/task-kits/java-development-task-2.html</a></p><p>Track icon: Solar Icons by 480 Design, CC BY 4.0.</p></footer>
+</article></main></body></html>
